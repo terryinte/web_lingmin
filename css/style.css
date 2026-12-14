@@ -869,6 +869,9 @@ a { text-decoration: none; color: inherit; }
 .footer-nav a:hover { color: var(--c-teal); }
 .footer-copy { font-size: 13px; color: var(--t-dim); }
 .footer-copy a { color: var(--t-dim); }
+.footer-beian { font-size: 13px; color: var(--t-dim); text-align: center; }
+.footer-beian a { color: var(--t-dim); }
+.footer-beian a:hover { color: var(--c-teal); }
 
 /* ---------- 返回顶部 ---------- */
 .back-top {
