@@ -118,6 +118,65 @@
     });
   }
 
+  /* ---------- 新闻动态筛选 ---------- */
+  var newsBtns = Array.prototype.slice.call(document.querySelectorAll("#newsFilter .filter-btn"));
+  var newsCards = Array.prototype.slice.call(document.querySelectorAll("#newsList .news-card"));
+  var newsEmpty = document.getElementById("newsEmpty");
+
+  function countNews(cat) {
+    return newsCards.filter(function (card) {
+      return cat === "all" || card.getAttribute("data-cat") === cat;
+    }).length;
+  }
+
+  if (newsBtns.length) {
+    newsBtns.forEach(function (btn) {
+      var em = btn.querySelector("em");
+      if (em) em.textContent = String(countNews(btn.getAttribute("data-cat")));
+    });
+  }
+
+  function applyNewsFilter(cat) {
+    var shown = 0;
+    newsCards.forEach(function (card) {
+      var match = cat === "all" || card.getAttribute("data-cat") === cat;
+      card.classList.toggle("hide", !match);
+      if (match) {
+        shown++;
+        card.classList.add("visible");
+      }
+    });
+    if (!newsEmpty) return;
+    var title = newsEmpty.querySelector(".news-empty-title");
+    var desc = newsEmpty.querySelector(".news-empty-desc");
+    var companyEmpty = cat === "company" && countNews("company") === 0;
+    if (companyEmpty) {
+      if (title) title.textContent = "公司动态即将更新";
+      if (desc) desc.textContent = "已确认发布的公司消息会放在这里。";
+      newsEmpty.hidden = false;
+    } else if (shown === 0) {
+      if (title) title.textContent = "暂无相关动态";
+      if (desc) desc.textContent = "这一分类下还没有条目。";
+      newsEmpty.hidden = false;
+    } else {
+      newsEmpty.hidden = true;
+    }
+  }
+
+  if (newsBtns.length) {
+    newsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-cat");
+        newsBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        applyNewsFilter(cat);
+      });
+    });
+  }
+
   /* ---------- 返回顶部 ---------- */
   backTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
