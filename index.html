@@ -95,6 +95,7 @@
         <a href="#business">主营业务</a>
         <a href="#products">产品与方案</a>
         <a href="#cases">案例展示</a>
+        <a href="#news">新闻动态</a>
         <a href="#clients">服务单位</a>
         <a href="#contact" class="nav-cta">联系我们</a>
       </nav>
@@ -712,6 +713,86 @@
     </div>
   </section>
 
+  <!-- ===== 新闻动态 =====
+       条目与 data/news.json 保持一致，静态写在页面里，搜索引擎和无脚本时都能读到。
+       js/main.js 只做分类筛选。公司动态暂无已确认条目，空状态由脚本在筛选时显示。 -->
+  <section class="section news" id="news">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">NEWS</span>
+        <h2>新闻动态</h2>
+        <div class="section-line"></div>
+        <p class="section-intro">公司消息与可核实的行业公开信息，按周更新</p>
+      </div>
+
+      <div class="news-filter reveal" id="newsFilter" role="tablist" aria-label="按类型筛选新闻动态">
+        <button class="filter-btn active" data-cat="all" type="button" aria-selected="true">全部<em>4</em></button>
+        <button class="filter-btn" data-cat="company" type="button" aria-selected="false">公司动态<em>0</em></button>
+        <button class="filter-btn" data-cat="industry" type="button" aria-selected="false">行业动态<em>4</em></button>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <article class="news-card reveal" data-cat="industry">
+          <div class="news-when">
+            <time datetime="2026-12-10">2026-12-10</time>
+            <span class="news-cat">行业动态</span>
+          </div>
+          <div class="news-body">
+            <h3><a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html" target="_blank" rel="noopener noreferrer">工业和信息化部办公厅关于开展工业互联网平台培育培优工作的通知<span class="visually-hidden">（新窗口打开）</span></a></h3>
+            <p>通知各地按分类分级开展工业互联网平台培育，并把智能化升级作为主要方向。</p>
+            <p class="news-source">来源：工业和信息化部 · 信息技术发展司</p>
+          </div>
+          <a class="news-out" href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
+        </article>
+
+        <article class="news-card reveal" data-cat="industry">
+          <div class="news-when">
+            <time datetime="2026-12-02">2026-12-02</time>
+            <span class="news-cat">行业动态</span>
+          </div>
+          <div class="news-body">
+            <h3><a href="https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_ddb02ef652214ee1b6d94df2d2195b23.html" target="_blank" rel="noopener noreferrer">工业和信息化部中小企业局关于印发《中小企业人工智能应用参考读本（2026年版）》的通知<span class="visually-hidden">（新窗口打开）</span></a></h3>
+            <p>读本面向中小企业，说明人工智能可以用在哪些场景、怎样落地、需要注意什么。</p>
+            <p class="news-source">来源：工业和信息化部 · 中小企业局</p>
+          </div>
+          <a class="news-out" href="https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_ddb02ef652214ee1b6d94df2d2195b23.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
+        </article>
+
+        <article class="news-card reveal" data-cat="industry">
+          <div class="news-when">
+            <time datetime="2026-12-02">2026-12-02</time>
+            <span class="news-cat">行业动态</span>
+          </div>
+          <div class="news-body">
+            <h3><a href="https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html" target="_blank" rel="noopener noreferrer">工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知<span class="visually-hidden">（新窗口打开）</span></a></h3>
+            <p>全国行活动面向中小企业，组织需求诊断、供需对接和人工智能应用培训。</p>
+            <p class="news-source">来源：工业和信息化部 · 中小企业局</p>
+          </div>
+          <a class="news-out" href="https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
+        </article>
+
+        <article class="news-card reveal" data-cat="industry">
+          <div class="news-when">
+            <time datetime="2026-07-17">2026-07-17</time>
+            <span class="news-cat">行业动态</span>
+          </div>
+          <div class="news-body">
+            <h3><a href="https://sheitc.sh.gov.cn/cyfz/20260717/7986191fa75f49a698259f01c829df52.html" target="_blank" rel="noopener noreferrer">上海市经济和信息化委员会关于印发《上海市进一步推动“AI+制造”发展的若干措施》的通知<span class="visually-hidden">（新窗口打开）</span></a></h3>
+            <p>上海市印发措施，推动人工智能进入制造环节，并支持工业智能体与工业软件。</p>
+            <p class="news-source">来源：上海市经济和信息化委员会</p>
+          </div>
+          <a class="news-out" href="https://sheitc.sh.gov.cn/cyfz/20260717/7986191fa75f49a698259f01c829df52.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
+        </article>
+      </div>
+
+      <div class="news-empty" id="newsEmpty" hidden>
+        <p class="news-empty-title">公司动态即将更新</p>
+        <p class="news-empty-desc">已确认发布的公司消息会放在这里。</p>
+      </div>
+      <p class="news-note">行业动态只列公开来源的标题、日期和原文链接，不转载正文与图片。公司动态只发布已经确认的消息。</p>
+    </div>
+  </section>
+
   <!-- ===== 服务单位与合作平台 ===== -->
   <section class="section clients" id="clients">
     <div class="container">
@@ -846,6 +927,7 @@
         <a href="#business">主营业务</a>
         <a href="#products">产品与方案</a>
         <a href="#cases">案例展示</a>
+        <a href="#news">新闻动态</a>
         <a href="#clients">服务单位</a>
         <a href="#contact">联系我们</a>
       </nav>

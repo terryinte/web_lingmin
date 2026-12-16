@@ -1,0 +1,41 @@
+{
+  "guide": "如何每周加一条（先改本文件，再同步首页，两处要一致）：\n1. 在 items 最前面插入一条，日期新的在前。\n2. category 只能是 company（公司动态）或 industry（行业动态）。\n3. 行业动态必须是你亲自打开核对过的公开原文。填写 title、source、date（YYYY-MM-DD，用公开发布日期）、url。summary 用一两句自己的话说明主题，不要粘贴全文，不要填写图片地址。\n4. 公司动态只写已经对外确认发布的消息。没有新消息就不要新增 company 条目；页面在「公司动态」下会显示「公司动态即将更新」。未确认发布的材料不要写入。\n5. 把同一条写成 index.html 里 #newsList 的 article：class 含 news-card，data-cat 与 category 相同，标题和「阅读原文」都指向 url，并加上 target=\"_blank\" rel=\"noopener noreferrer\"。页面上的文字是静态的，搜索引擎和不运行脚本的浏览器也能看到。js/main.js 只负责「全部 / 公司动态 / 行业动态」筛选，并按条目重算按钮上的数字。\n6. 打不开原文、对不上标题或日期的，不要收录。不要编造新闻。",
+  "items": [
+    {
+      "id": "miit-iip-platform-2026-12-10",
+      "category": "industry",
+      "title": "工业和信息化部办公厅关于开展工业互联网平台培育培优工作的通知",
+      "source": "工业和信息化部 · 信息技术发展司",
+      "date": "2026-12-10",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html",
+      "summary": "通知各地按分类分级开展工业互联网平台培育，并把智能化升级作为主要方向。"
+    },
+    {
+      "id": "miit-sme-ai-handbook-2026-12-02",
+      "category": "industry",
+      "title": "工业和信息化部中小企业局关于印发《中小企业人工智能应用参考读本（2026年版）》的通知",
+      "source": "工业和信息化部 · 中小企业局",
+      "date": "2026-12-02",
+      "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_ddb02ef652214ee1b6d94df2d2195b23.html",
+      "summary": "读本面向中小企业，说明人工智能可以用在哪些场景、怎样落地、需要注意什么。"
+    },
+    {
+      "id": "miit-zhi-fu-wan-qi-2026-12-02",
+      "category": "industry",
+      "title": "工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知",
+      "source": "工业和信息化部 · 中小企业局",
+      "date": "2026-12-02",
+      "url": "https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html",
+      "summary": "全国行活动面向中小企业，组织需求诊断、供需对接和人工智能应用培训。"
+    },
+    {
+      "id": "shanghai-ai-manufacturing-2026-07-17",
+      "category": "industry",
+      "title": "上海市经济和信息化委员会关于印发《上海市进一步推动“AI+制造”发展的若干措施》的通知",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-07-17",
+      "url": "https://sheitc.sh.gov.cn/cyfz/20260717/7986191fa75f49a698259f01c829df52.html",
+      "summary": "上海市印发措施，推动人工智能进入制造环节，并支持工业智能体与工业软件。"
+    }
+  ]
+}
