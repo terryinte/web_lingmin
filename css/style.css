@@ -959,7 +959,12 @@ a { text-decoration: none; color: inherit; }
     radial-gradient(circle at 50% 120%, rgba(47, 191, 168, 0.14), transparent 60%),
     rgba(255, 255, 255, 0.02);
 }
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 28px); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: start;
+}
 .contact-card {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -978,6 +983,48 @@ a { text-decoration: none; color: inherit; }
 .contact-card h3 { color: #fff; font-size: 17px; margin-bottom: 8px; }
 .contact-card p { color: var(--t-sub); font-size: 14px; word-break: break-all; }
 .contact-cta { text-align: center; margin-top: clamp(30px, 4vw, 46px); }
+
+/* 联系电话卡片里的微信二维码。浅底深码保证可扫，外框用站点蓝青渐变。 */
+.contact-phone { container-type: inline-size; }
+.wechat-qrs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.wechat-qr { width: min(220px, 100%); margin: 0; }
+.wechat-plate {
+  padding: 8px;
+  border-radius: 12px;
+  background:
+    linear-gradient(#f4f8fc, #f4f8fc) padding-box,
+    linear-gradient(135deg, #2b7fd4, #2fbfa8) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 8px 22px rgba(6, 16, 32, 0.28);
+}
+.wechat-plate img { width: 100%; height: auto; }
+.wechat-qr figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #fff;
+}
+.wechat-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--t-sub);
+  word-break: normal;
+}
+/* 卡片够宽时并排，避免二维码被缩到难以扫描 */
+@container (min-width: 400px) {
+  .wechat-qrs { flex-direction: row; align-items: flex-start; justify-content: center; gap: 14px; }
+  .wechat-qr { width: calc(50% - 7px); max-width: 220px; }
+}
 
 /* ============================================================
    页脚
@@ -1037,6 +1084,11 @@ a { text-decoration: none; color: inherit; }
   .cases-grid { grid-template-columns: repeat(2, 1fr); }
   .mode-grid { grid-template-columns: repeat(3, 1fr); }
   .logo-img { height: 34px; }
+}
+
+/* 中等宽度如果仍排三列，地址会挤换行，二维码也会被压窄，改为单列 */
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; }
 }
 
 /* 导航多了一项后，窄桌面收紧字号，避免顶栏换行 */
