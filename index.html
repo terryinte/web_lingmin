@@ -897,30 +897,35 @@
           <h3>公司地址</h3>
           <p>上海市松江区梅家浜路1565号</p>
         </div>
-        <div class="contact-card contact-phone reveal">
+        <div class="contact-card reveal">
           <div class="contact-icon">📞</div>
           <h3>联系电话</h3>
           <p><a href="tel:+8613816524067">13816524067</a> / <a href="tel:+8613918500245">13918500245</a></p>
-          <div class="wechat-qrs">
-            <figure class="wechat-qr">
-              <div class="wechat-plate">
-                <img src="assets/img/wechat-jinzong.png" alt="金总微信二维码" width="591" height="591" />
-              </div>
-              <figcaption>金总</figcaption>
-            </figure>
-            <figure class="wechat-qr">
-              <div class="wechat-plate">
-                <img src="assets/img/wechat-zhangzong.png" alt="张总微信二维码" width="351" height="351" />
-              </div>
-              <figcaption>张总</figcaption>
-            </figure>
-          </div>
-          <p class="wechat-hint">微信扫码添加</p>
         </div>
         <div class="contact-card reveal">
           <div class="contact-icon">✉️</div>
           <h3>商务合作</h3>
           <p><a href="mailto:terry@lminai.com">terry@lminai.com</a></p>
+        </div>
+      </div>
+      <div class="wechat-bar reveal">
+        <div class="wechat-copy">
+          <h3>微信扫码沟通</h3>
+          <p>扫码添加微信，快速对接业务与技术咨询</p>
+        </div>
+        <div class="wechat-qrs">
+          <button type="button" class="wechat-qr" data-name="金总">
+            <span class="wechat-plate">
+              <img src="assets/img/wechat-jinzong.png" alt="金总微信二维码" width="591" height="591" />
+            </span>
+            <span class="wechat-name">金总</span>
+          </button>
+          <button type="button" class="wechat-qr" data-name="张总">
+            <span class="wechat-plate">
+              <img src="assets/img/wechat-zhangzong.png" alt="张总微信二维码" width="351" height="351" />
+            </span>
+            <span class="wechat-name">张总</span>
+          </button>
         </div>
       </div>
       <div class="contact-cta reveal">
@@ -956,6 +961,15 @@
   </footer>
 
   <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+  <div class="qr-lightbox" id="qrLightbox" hidden>
+    <button type="button" class="qr-lightbox-backdrop" data-qr-close aria-label="关闭"></button>
+    <figure class="qr-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="qrLightboxName">
+      <button type="button" class="qr-lightbox-close" data-qr-close aria-label="关闭">×</button>
+      <img id="qrLightboxImg" alt="" />
+      <figcaption id="qrLightboxName"></figcaption>
+    </figure>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
