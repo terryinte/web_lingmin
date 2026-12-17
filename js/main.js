@@ -182,6 +182,37 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  /* ---------- 微信二维码点击放大 ---------- */
+  var qrLightbox = document.getElementById("qrLightbox");
+  var qrLightboxImg = document.getElementById("qrLightboxImg");
+  var qrLightboxName = document.getElementById("qrLightboxName");
+  if (qrLightbox) {
+    function openQr(btn) {
+      var img = btn.querySelector("img");
+      var name = btn.getAttribute("data-name") || "";
+      qrLightboxImg.src = img.getAttribute("src");
+      qrLightboxImg.alt = img.alt;
+      qrLightboxName.textContent = name;
+      qrLightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      qrLightbox.querySelector(".qr-lightbox-close").focus();
+    }
+    function closeQr() {
+      if (qrLightbox.hidden) return;
+      qrLightbox.hidden = true;
+      document.body.style.overflow = "";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".wechat-qr"), function (btn) {
+      btn.addEventListener("click", function () { openQr(btn); });
+    });
+    qrLightbox.addEventListener("click", function (e) {
+      if (e.target.closest("[data-qr-close]")) closeQr();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeQr();
+    });
+  }
+
   /* ---------- 页脚年份 ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
