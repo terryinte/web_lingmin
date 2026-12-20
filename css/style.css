@@ -797,7 +797,8 @@ a { text-decoration: none; color: inherit; }
   backdrop-filter: blur(6px);
   transition: transform 0.35s, border-color 0.35s, background 0.35s, box-shadow 0.35s;
 }
-.news-card.hide { display: none; }
+.news-card.hide,
+.news-card.news-folded { display: none; }
 .news-card::before {
   content: "";
   position: absolute;
@@ -858,10 +859,37 @@ a { text-decoration: none; color: inherit; }
 }
 .news-out:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(47, 191, 168, 0.28); }
 .news-card a:focus-visible,
-.news-filter .filter-btn:focus-visible {
+.news-filter .filter-btn:focus-visible,
+.news-more:focus-visible {
   outline: 2px solid var(--c-teal);
   outline-offset: 3px;
 }
+.news-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+.news-more {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.news-more:hover {
+  color: #04121f;
+  background: var(--c-gradient);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(47, 191, 168, 0.28);
+}
+.news-more[hidden] { display: none; }
+.no-js .news-more-wrap { display: none; }
 .news-empty {
   text-align: center;
   padding: 48px 24px;
@@ -1260,6 +1288,7 @@ a { text-decoration: none; color: inherit; }
   }
   .news-when { flex-direction: row; align-items: center; gap: 10px; }
   .news-out { justify-self: start; min-height: 40px; display: inline-flex; align-items: center; }
+  .news-more { font-size: 13px; padding: 9px 18px; min-height: 40px; }
   .filter-btn { font-size: 13px; padding: 8px 14px; }
 
   /* 服务单位与合作平台版块 */

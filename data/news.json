@@ -2,6 +2,24 @@
   "guide": "如何每周加一条（先改本文件，再同步首页，两处要一致）：\n1. 在 items 最前面插入一条，日期新的在前。\n2. category 只能是 company（公司动态）或 industry（行业动态）。\n3. 行业动态必须是你亲自打开核对过的公开原文。填写 title、source、date（YYYY-MM-DD，用公开发布日期）、url。summary 用一两句自己的话说明主题，不要粘贴全文，不要填写图片地址。\n4. 公司动态只写已经对外确认发布的消息。没有新消息就不要新增 company 条目；页面在「公司动态」下会显示「公司动态即将更新」。未确认发布的材料不要写入。\n5. 把同一条写成 index.html 里 #newsList 的 article：class 含 news-card，data-cat 与 category 相同，标题和「阅读原文」都指向 url，并加上 target=\"_blank\" rel=\"noopener noreferrer\"。页面上的文字是静态的，搜索引擎和不运行脚本的浏览器也能看到。js/main.js 只负责「全部 / 公司动态 / 行业动态」筛选，并按条目重算按钮上的数字。\n6. 打不开原文、对不上标题或日期的，不要收录。不要编造新闻。",
   "items": [
     {
+      "id": "shanghai-sme-xiaokuaiqingzhun-2026-12-18",
+      "category": "industry",
+      "title": "2026年度上海市中小企业“小快轻准”数智化 产品公示名单",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-12-18",
+      "url": "https://www.sheitc.sh.gov.cn/gg/20261218/e9be7fec40404f15be25656a7e0209d7.html",
+      "summary": "上海市经济和信息化委员会公示2026年度中小企业“小快轻准”数智化产品名单，入选产品涵盖企业管理AI套件、智能体、ERP等，面向中小企业数智化改造。"
+    },
+    {
+      "id": "shanghai-advanced-smart-factory-2026-12-16",
+      "category": "industry",
+      "title": "关于2026年度上海市先进级智能工厂拟入选名单的公示",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-12-16",
+      "url": "https://www.sheitc.sh.gov.cn/gg/20261216/dc425bc9a10744718e472b714ec78384.html",
+      "summary": "上海市经济和信息化委员会经区级推荐、材料初评和答辩评审，公示2026年度上海市先进级智能工厂拟入选名单。"
+    },
+    {
       "id": "miit-iip-platform-2026-12-10",
       "category": "industry",
       "title": "工业和信息化部办公厅关于开展工业互联网平台培育培优工作的通知",
@@ -27,6 +45,42 @@
       "date": "2026-12-02",
       "url": "https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html",
       "summary": "全国行活动面向中小企业，组织需求诊断、供需对接和人工智能应用培训。"
+    },
+    {
+      "id": "miit-sme-digital-intelligence-metrics-2026-12-02",
+      "category": "industry",
+      "title": "工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知",
+      "source": "工业和信息化部 · 中小企业局",
+      "date": "2026-12-02",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_ebacc39241b84c4b90afe5f63cf220b4.html",
+      "summary": "工信部在2024年版数字化水平评测指标基础上修订发布2026年版数智化水平评测指标，鼓励中小企业深化人工智能等数字技术应用，并设置新旧指标过渡期。"
+    },
+    {
+      "id": "shanghai-smart-manufacturing-providers-2026-11-17",
+      "category": "industry",
+      "title": "上海市经济信息化委关于开展2026年度上海市新一代智能制造服务商申报工作的通知",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-11-17",
+      "url": "https://www.sheitc.sh.gov.cn/cyfz/20261117/95ba0f567df843a0bcd251dba5e0204b.html",
+      "summary": "上海组织2026年度新一代智能制造服务商申报，覆盖智能制造软件及智能体等5个领域，拟遴选一批服务商重点推广，支持制造业企业智能化转型。"
+    },
+    {
+      "id": "miit-5g-iip-city-pilot-2026-11-17",
+      "category": "industry",
+      "title": "工业和信息化部办公厅关于组织开展2026年“5G+工业互联网”融合应用城市试点申报工作的通知",
+      "source": "工业和信息化部 · 信息通信管理局",
+      "date": "2026-11-17",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_a11e683f156a4314a20423c0a9f9d682.html",
+      "summary": "工信部组织开展2026年“5G+工业互联网”融合应用城市试点申报，围绕发展政策、基础设施、行业应用、产业生态和公共服务等方面建设，以赋能先进制造业。"
+    },
+    {
+      "id": "shanghai-new-smart-manufacturing-plan-2026-10-27",
+      "category": "industry",
+      "title": "上海市经济信息化委关于印发《上海市加快发展新一代智能制造行动方案》的通知",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-10-27",
+      "url": "https://www.sheitc.sh.gov.cn/cyfz/20261027/b04b3f2de4c44304ae05dcf3d7e1f6f8.html",
+      "summary": "上海印发新一代智能制造行动方案，以AI与制造业全链条融合为主线、智能工厂为关键载体，提出培育智能制造服务商、推出高水平智能体等目标。"
     },
     {
       "id": "shanghai-ai-manufacturing-2026-07-17",
