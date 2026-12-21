@@ -122,6 +122,10 @@
   var newsBtns = Array.prototype.slice.call(document.querySelectorAll("#newsFilter .filter-btn"));
   var newsCards = Array.prototype.slice.call(document.querySelectorAll("#newsList .news-card"));
   var newsEmpty = document.getElementById("newsEmpty");
+  var newsMore = document.getElementById("newsMore");
+  var NEWS_PREVIEW = 6;
+  var newsCat = "all";
+  var newsExpanded = false;
 
   function countNews(cat) {
     return newsCards.filter(function (card) {
@@ -136,7 +140,28 @@
     });
   }
 
+  function applyNewsFold(cat) {
+    var matched = 0;
+    newsCards.forEach(function (card) {
+      var match = cat === "all" || card.getAttribute("data-cat") === cat;
+      if (!match) {
+        card.classList.remove("news-folded");
+        return;
+      }
+      matched++;
+      var fold = !newsExpanded && matched > NEWS_PREVIEW;
+      card.classList.toggle("news-folded", fold);
+      if (!fold) card.classList.add("visible");
+    });
+    if (!newsMore) return;
+    var canFold = matched > NEWS_PREVIEW;
+    newsMore.hidden = !canFold;
+    newsMore.setAttribute("aria-expanded", newsExpanded ? "true" : "false");
+    newsMore.textContent = newsExpanded ? "收起" : "查看更多动态";
+  }
+
   function applyNewsFilter(cat) {
+    newsCat = cat;
     var shown = 0;
     newsCards.forEach(function (card) {
       var match = cat === "all" || card.getAttribute("data-cat") === cat;
@@ -146,6 +171,7 @@
         card.classList.add("visible");
       }
     });
+    applyNewsFold(cat);
     if (!newsEmpty) return;
     var title = newsEmpty.querySelector(".news-empty-title");
     var desc = newsEmpty.querySelector(".news-empty-desc");
@@ -163,10 +189,13 @@
     }
   }
 
+  applyNewsFilter("all");
+
   if (newsBtns.length) {
     newsBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var cat = btn.getAttribute("data-cat");
+        newsExpanded = false;
         newsBtns.forEach(function (b) {
           var on = b === btn;
           b.classList.toggle("active", on);
@@ -174,6 +203,13 @@
         });
         applyNewsFilter(cat);
       });
+    });
+  }
+
+  if (newsMore) {
+    newsMore.addEventListener("click", function () {
+      newsExpanded = !newsExpanded;
+      applyNewsFold(newsCat);
     });
   }
 
