@@ -95,7 +95,7 @@
         <a href="#business">主营业务</a>
         <a href="#products">产品与方案</a>
         <a href="#cases">案例展示</a>
-        <a href="#news">新闻动态</a>
+        <a href="#news">行业动态</a>
         <a href="#clients">服务单位</a>
         <a href="#contact" class="nav-cta">联系我们</a>
       </nav>
@@ -713,19 +713,20 @@
     </div>
   </section>
 
-  <!-- ===== 新闻动态 =====
+  <!-- ===== 行业动态 =====
        条目与 data/news.json 保持一致，静态写在页面里，搜索引擎和无脚本时都能读到。
-       js/main.js 只做分类筛选。公司动态暂无已确认条目，空状态由脚本在筛选时显示。 -->
+       当前只展示 industry 分类；公司动态与筛选栏暂时隐藏，便于日后恢复。
+       默认展示最新 3 条，点击「查看更多」进入每页 6 条的分页浏览。 -->
   <section class="section news" id="news">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-tag">NEWS</span>
-        <h2>新闻动态</h2>
+        <span class="section-tag">INDUSTRY NEWS</span>
+        <h2>行业动态</h2>
         <div class="section-line"></div>
-        <p class="section-intro">公司消息与可核实的行业公开信息，按周更新</p>
+        <p class="section-intro">可核实的行业公开信息，按周更新</p>
       </div>
 
-      <div class="news-filter reveal" id="newsFilter" role="tablist" aria-label="按类型筛选新闻动态">
+      <div class="news-filter reveal" id="newsFilter" role="tablist" aria-label="按类型筛选行业动态" hidden>
         <button class="filter-btn active" data-cat="all" type="button" aria-selected="true">全部<em>10</em></button>
         <button class="filter-btn" data-cat="company" type="button" aria-selected="false">公司动态<em>0</em></button>
         <button class="filter-btn" data-cat="industry" type="button" aria-selected="false">行业动态<em>10</em></button>
@@ -771,7 +772,7 @@
           <a class="news-out" href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_f24f8f067ea946f5976f0ee0508d3b4a.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-12-02">2026-12-02</time>
             <span class="news-cat">行业动态</span>
@@ -784,7 +785,7 @@
           <a class="news-out" href="https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_ddb02ef652214ee1b6d94df2d2195b23.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-12-02">2026-12-02</time>
             <span class="news-cat">行业动态</span>
@@ -797,7 +798,7 @@
           <a class="news-out" href="https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-12-02">2026-12-02</time>
             <span class="news-cat">行业动态</span>
@@ -810,7 +811,7 @@
           <a class="news-out" href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_ebacc39241b84c4b90afe5f63cf220b4.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-11-17">2026-11-17</time>
             <span class="news-cat">行业动态</span>
@@ -823,7 +824,7 @@
           <a class="news-out" href="https://www.sheitc.sh.gov.cn/cyfz/20261117/95ba0f567df843a0bcd251dba5e0204b.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-11-17">2026-11-17</time>
             <span class="news-cat">行业动态</span>
@@ -836,7 +837,7 @@
           <a class="news-out" href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_a11e683f156a4314a20423c0a9f9d682.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-10-27">2026-10-27</time>
             <span class="news-cat">行业动态</span>
@@ -849,7 +850,7 @@
           <a class="news-out" href="https://www.sheitc.sh.gov.cn/cyfz/20261027/b04b3f2de4c44304ae05dcf3d7e1f6f8.html" target="_blank" rel="noopener noreferrer">阅读原文<span class="visually-hidden">（新窗口打开）</span></a>
         </article>
 
-        <article class="news-card reveal" data-cat="industry">
+        <article class="news-card reveal news-folded" data-cat="industry">
           <div class="news-when">
             <time datetime="2026-07-17">2026-07-17</time>
             <span class="news-cat">行业动态</span>
@@ -863,15 +864,25 @@
         </article>
       </div>
 
-      <div class="news-more-wrap">
-        <button class="news-more" id="newsMore" type="button" hidden aria-expanded="false" aria-controls="newsList">查看更多动态</button>
+      <div class="news-more-wrap" id="newsMoreWrap">
+        <button class="news-more" id="newsMore" type="button" aria-expanded="false" aria-controls="newsList">查看更多（共 10 条）</button>
       </div>
 
+      <nav class="news-pager" id="newsPager" hidden aria-label="行业动态分页">
+        <div class="news-pager-controls">
+          <button type="button" class="news-page-btn" id="newsPrev" aria-label="上一页">上一页</button>
+          <div class="news-page-nums" id="newsPageNums"></div>
+          <button type="button" class="news-page-btn" id="newsNext" aria-label="下一页">下一页</button>
+        </div>
+        <p class="news-page-status" id="newsPageStatus" aria-live="polite">第 1 / 2 页 · 共 10 条</p>
+        <button type="button" class="news-more" id="newsCollapse" aria-controls="newsList">收起</button>
+      </nav>
+
       <div class="news-empty" id="newsEmpty" hidden>
-        <p class="news-empty-title">公司动态即将更新</p>
-        <p class="news-empty-desc">已确认发布的公司消息会放在这里。</p>
+        <p class="news-empty-title">暂无行业动态</p>
+        <p class="news-empty-desc">已核实的公开行业信息会放在这里。</p>
       </div>
-      <p class="news-note">行业动态只列公开来源的标题、日期和原文链接，不转载正文与图片。公司动态只发布已经确认的消息。</p>
+      <p class="news-note">行业动态只列公开来源的标题、日期和原文链接，不转载正文与图片。</p>
     </div>
   </section>
 
@@ -1029,7 +1040,7 @@
         <a href="#business">主营业务</a>
         <a href="#products">产品与方案</a>
         <a href="#cases">案例展示</a>
-        <a href="#news">新闻动态</a>
+        <a href="#news">行业动态</a>
         <a href="#clients">服务单位</a>
         <a href="#contact">联系我们</a>
       </nav>

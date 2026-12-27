@@ -768,7 +768,7 @@ a { text-decoration: none; color: inherit; }
 .case-empty { text-align: center; color: var(--t-sub); padding: 30px 0; }
 
 /* ============================================================
-   新闻动态
+   行业动态
    ============================================================ */
 .news {
   scroll-margin-top: var(--header-h);
@@ -783,14 +783,26 @@ a { text-decoration: none; color: inherit; }
   gap: 10px;
   margin-bottom: clamp(28px, 4vw, 40px);
 }
-.news-list { display: flex; flex-direction: column; gap: 14px; }
+.news-filter[hidden] { display: none; }
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.news-list-switching .news-card:not(.news-folded):not(.hide) {
+  animation: news-card-in 0.28s ease;
+}
+@keyframes news-card-in {
+  from { opacity: 0.35; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
 .news-card {
   position: relative;
-  display: grid;
-  grid-template-columns: 7.6rem minmax(0, 1fr) auto;
-  gap: 10px 22px;
-  align-items: center;
-  padding: 22px 24px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  padding: 22px 20px 20px 22px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -799,6 +811,7 @@ a { text-decoration: none; color: inherit; }
 }
 .news-card.hide,
 .news-card.news-folded { display: none; }
+.no-js .news-card.news-folded { display: flex; }
 .news-card::before {
   content: "";
   position: absolute;
@@ -818,9 +831,12 @@ a { text-decoration: none; color: inherit; }
 }
 .news-when {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   min-width: 0;
+  margin-bottom: 12px;
 }
 .news-when time {
   font-size: 14px;
@@ -835,19 +851,21 @@ a { text-decoration: none; color: inherit; }
   font-weight: 600;
   color: var(--c-teal);
 }
-.news-body { min-width: 0; }
+.news-body { min-width: 0; flex: 1; }
 .news-body h3 {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
   color: #fff;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 .news-body h3 a { color: inherit; }
 .news-body h3 a:hover { color: var(--c-teal); }
 .news-body p { font-size: 14px; color: var(--t-sub); }
-.news-source { margin-top: 6px; font-size: 12.5px; color: var(--t-dim); }
+.news-source { margin-top: 8px; font-size: 12.5px; color: var(--t-dim); }
 .news-out {
-  justify-self: end;
+  align-self: flex-start;
+  margin-top: 16px;
   font-size: 13px;
   font-weight: 600;
   color: #04121f;
@@ -860,7 +878,8 @@ a { text-decoration: none; color: inherit; }
 .news-out:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(47, 191, 168, 0.28); }
 .news-card a:focus-visible,
 .news-filter .filter-btn:focus-visible,
-.news-more:focus-visible {
+.news-more:focus-visible,
+.news-page-btn:focus-visible {
   outline: 2px solid var(--c-teal);
   outline-offset: 3px;
 }
@@ -869,6 +888,7 @@ a { text-decoration: none; color: inherit; }
   justify-content: center;
   margin-top: 22px;
 }
+.news-more-wrap[hidden] { display: none; }
 .news-more {
   font-family: inherit;
   font-size: 14px;
@@ -889,7 +909,63 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 8px 20px rgba(47, 191, 168, 0.28);
 }
 .news-more[hidden] { display: none; }
-.no-js .news-more-wrap { display: none; }
+.no-js .news-more-wrap,
+.no-js .news-pager { display: none; }
+.news-pager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  max-width: 100%;
+}
+.news-pager[hidden] { display: none; }
+.news-pager-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.news-page-nums {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.news-page-btn {
+  font-family: inherit;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--t-sub);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s;
+}
+.news-page-btn:hover:not(:disabled):not(.active) {
+  color: #fff;
+  border-color: var(--line-strong);
+}
+.news-page-btn.active {
+  color: #04121f;
+  background: var(--c-gradient);
+  border-color: transparent;
+}
+.news-page-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.news-page-status {
+  color: var(--t-sub);
+  font-size: 13px;
+  text-align: center;
+}
 .news-empty {
   text-align: center;
   padding: 48px 24px;
@@ -1190,6 +1266,7 @@ a { text-decoration: none; color: inherit; }
   .main-nav a { font-size: 13px; }
   .business-grid { grid-template-columns: repeat(2, 1fr); }
   .cases-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mode-grid { grid-template-columns: repeat(3, 1fr); }
   .logo-img { height: 34px; }
 }
@@ -1281,14 +1358,16 @@ a { text-decoration: none; color: inherit; }
   }
   .case-filter .filter-btn,
   .news-filter .filter-btn { flex: none; }
+  .news-list { grid-template-columns: 1fr; gap: 14px; }
   .news-card {
-    grid-template-columns: 1fr;
-    align-items: start;
     padding: 18px 16px 18px 18px;
   }
   .news-when { flex-direction: row; align-items: center; gap: 10px; }
-  .news-out { justify-self: start; min-height: 40px; display: inline-flex; align-items: center; }
+  .news-out { min-height: 40px; display: inline-flex; align-items: center; }
   .news-more { font-size: 13px; padding: 9px 18px; min-height: 40px; }
+  .news-page-btn { font-size: 13px; min-height: 40px; padding: 8px 12px; }
+  .news-pager { gap: 10px; }
+  .news-note { padding: 0 10px; }
   .filter-btn { font-size: 13px; padding: 8px 14px; }
 
   /* 服务单位与合作平台版块 */
@@ -1320,4 +1399,5 @@ a { text-decoration: none; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .mode-card, .mode-card::before { transition: none; }
   .mode-card:hover { transform: none; }
+  .news-list-switching .news-card:not(.news-folded):not(.hide) { animation: none; }
 }

@@ -1,5 +1,5 @@
 {
-  "guide": "如何每周加一条（先改本文件，再同步首页，两处要一致）：\n1. 在 items 最前面插入一条，日期新的在前。\n2. category 只能是 company（公司动态）或 industry（行业动态）。\n3. 行业动态必须是你亲自打开核对过的公开原文。填写 title、source、date（YYYY-MM-DD，用公开发布日期）、url。summary 用一两句自己的话说明主题，不要粘贴全文，不要填写图片地址。\n4. 公司动态只写已经对外确认发布的消息。没有新消息就不要新增 company 条目；页面在「公司动态」下会显示「公司动态即将更新」。未确认发布的材料不要写入。\n5. 把同一条写成 index.html 里 #newsList 的 article：class 含 news-card，data-cat 与 category 相同，标题和「阅读原文」都指向 url，并加上 target=\"_blank\" rel=\"noopener noreferrer\"。页面上的文字是静态的，搜索引擎和不运行脚本的浏览器也能看到。js/main.js 只负责「全部 / 公司动态 / 行业动态」筛选，并按条目重算按钮上的数字。\n6. 打不开原文、对不上标题或日期的，不要收录。不要编造新闻。",
+  "guide": "如何每周加一条（先改本文件，再同步首页，两处要一致）：\n1. 在 items 最前面插入一条，日期新的在前。\n2. category 只能是 company（公司动态）或 industry（行业动态）。当前首页只展示 industry 条目；company 条目可保留在数据中，页面暂不展示，便于日后恢复。\n3. 行业动态必须是你亲自打开核对过的公开原文。填写 title、source、date（YYYY-MM-DD，用公开发布日期）、url。summary 用一两句自己的话说明主题，不要粘贴全文，不要填写图片地址。\n4. 公司动态只写已经对外确认发布的消息。没有新消息就不要新增 company 条目。未确认发布的材料不要写入。\n5. 把同一条写成 index.html 里 #newsList 的 article：class 含 news-card，data-cat 与 category 相同，标题和「阅读原文」都指向 url，并加上 target=\"_blank\" rel=\"noopener noreferrer\"。默认只露出最新 3 条，第 4 条起加上 news-folded。页面上的文字是静态的，搜索引擎和不运行脚本的浏览器也能看到全部行业动态。js/main.js 负责默认展示最新 3 条，以及「查看更多」后每页 6 条的分页浏览。\n6. 打不开原文、对不上标题或日期的，不要收录。不要编造新闻。",
   "items": [
     {
       "id": "shanghai-sme-xiaokuaiqingzhun-2026-12-18",
