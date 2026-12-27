@@ -118,98 +118,158 @@
     });
   }
 
-  /* ---------- 新闻动态筛选 ---------- */
-  var newsBtns = Array.prototype.slice.call(document.querySelectorAll("#newsFilter .filter-btn"));
+  /* ---------- 行业动态：默认 3 条，查看更多后分页 ---------- */
   var newsCards = Array.prototype.slice.call(document.querySelectorAll("#newsList .news-card"));
+  var newsList = document.getElementById("newsList");
   var newsEmpty = document.getElementById("newsEmpty");
   var newsMore = document.getElementById("newsMore");
-  var NEWS_PREVIEW = 6;
-  var newsCat = "all";
-  var newsExpanded = false;
+  var newsMoreWrap = document.getElementById("newsMoreWrap");
+  var newsPager = document.getElementById("newsPager");
+  var newsPrev = document.getElementById("newsPrev");
+  var newsNext = document.getElementById("newsNext");
+  var newsPageNums = document.getElementById("newsPageNums");
+  var newsPageStatus = document.getElementById("newsPageStatus");
+  var newsCollapse = document.getElementById("newsCollapse");
+  var NEWS_PREVIEW = 3;
+  var NEWS_PAGE_SIZE = 6;
+  var newsMode = "preview";
+  var newsPage = 1;
 
-  function countNews(cat) {
-    return newsCards.filter(function (card) {
-      return cat === "all" || card.getAttribute("data-cat") === cat;
-    }).length;
+  function cardDate(card) {
+    var time = card.querySelector("time");
+    return (time && (time.getAttribute("datetime") || time.textContent)) || "";
   }
 
-  if (newsBtns.length) {
-    newsBtns.forEach(function (btn) {
-      var em = btn.querySelector("em");
-      if (em) em.textContent = String(countNews(btn.getAttribute("data-cat")));
-    });
+  function industryCards() {
+    return newsCards
+      .filter(function (card) {
+        return card.getAttribute("data-cat") === "industry";
+      })
+      .sort(function (a, b) {
+        return cardDate(b).localeCompare(cardDate(a));
+      });
   }
 
-  function applyNewsFold(cat) {
-    var matched = 0;
-    newsCards.forEach(function (card) {
-      var match = cat === "all" || card.getAttribute("data-cat") === cat;
-      if (!match) {
-        card.classList.remove("news-folded");
-        return;
-      }
-      matched++;
-      var fold = !newsExpanded && matched > NEWS_PREVIEW;
-      card.classList.toggle("news-folded", fold);
-      if (!fold) card.classList.add("visible");
-    });
-    if (!newsMore) return;
-    var canFold = matched > NEWS_PREVIEW;
-    newsMore.hidden = !canFold;
-    newsMore.setAttribute("aria-expanded", newsExpanded ? "true" : "false");
-    newsMore.textContent = newsExpanded ? "收起" : "查看更多动态";
+  function scrollNewsIntoView() {
+    var section = document.getElementById("news");
+    if (!section) return;
+    var top = section.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop) - (header.offsetHeight + 12);
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
-  function applyNewsFilter(cat) {
-    newsCat = cat;
-    var shown = 0;
-    newsCards.forEach(function (card) {
-      var match = cat === "all" || card.getAttribute("data-cat") === cat;
-      card.classList.toggle("hide", !match);
-      if (match) {
-        shown++;
-        card.classList.add("visible");
-      }
-    });
-    applyNewsFold(cat);
-    if (!newsEmpty) return;
-    var title = newsEmpty.querySelector(".news-empty-title");
-    var desc = newsEmpty.querySelector(".news-empty-desc");
-    var companyEmpty = cat === "company" && countNews("company") === 0;
-    if (companyEmpty) {
-      if (title) title.textContent = "公司动态即将更新";
-      if (desc) desc.textContent = "已确认发布的公司消息会放在这里。";
-      newsEmpty.hidden = false;
-    } else if (shown === 0) {
-      if (title) title.textContent = "暂无相关动态";
-      if (desc) desc.textContent = "这一分类下还没有条目。";
-      newsEmpty.hidden = false;
-    } else {
-      newsEmpty.hidden = true;
+  function renderPageButtons(totalPages) {
+    if (!newsPageNums) return;
+    newsPageNums.innerHTML = "";
+    for (var i = 1; i <= totalPages; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "news-page-btn" + (i === newsPage ? " active" : "");
+      btn.textContent = String(i);
+      btn.setAttribute("aria-label", "第 " + i + " 页");
+      if (i === newsPage) btn.setAttribute("aria-current", "page");
+      btn.addEventListener("click", (function (page) {
+        return function () {
+          if (newsPage === page) return;
+          newsPage = page;
+          applyNewsView(true);
+        };
+      })(i));
+      newsPageNums.appendChild(btn);
     }
   }
 
-  applyNewsFilter("all");
+  function applyNewsView(shouldScroll) {
+    var items = industryCards();
+    var total = items.length;
+    var totalPages = Math.max(1, Math.ceil(total / NEWS_PAGE_SIZE));
+    if (newsPage > totalPages) newsPage = totalPages;
+    if (newsPage < 1) newsPage = 1;
 
-  if (newsBtns.length) {
-    newsBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var cat = btn.getAttribute("data-cat");
-        newsExpanded = false;
-        newsBtns.forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        applyNewsFilter(cat);
-      });
+    newsCards.forEach(function (card) {
+      var isIndustry = card.getAttribute("data-cat") === "industry";
+      card.classList.toggle("hide", !isIndustry);
     });
+
+    var start = 0;
+    var end = NEWS_PREVIEW;
+    if (newsMode === "paged") {
+      start = (newsPage - 1) * NEWS_PAGE_SIZE;
+      end = start + NEWS_PAGE_SIZE;
+    }
+
+    items.forEach(function (card, index) {
+      var show = total > 0 && index >= start && index < end;
+      card.classList.toggle("news-folded", !show);
+      if (show) card.classList.add("visible");
+    });
+
+    if (newsEmpty) newsEmpty.hidden = total > 0;
+
+    var canExpand = total > NEWS_PREVIEW;
+    if (newsMode === "preview") {
+      if (newsMoreWrap) newsMoreWrap.hidden = !canExpand;
+      if (newsMore) {
+        newsMore.hidden = !canExpand;
+        newsMore.setAttribute("aria-expanded", "false");
+        newsMore.textContent = "查看更多（共 " + total + " 条）";
+      }
+      if (newsPager) newsPager.hidden = true;
+    } else {
+      if (newsMoreWrap) newsMoreWrap.hidden = true;
+      if (newsMore) {
+        newsMore.hidden = true;
+        newsMore.setAttribute("aria-expanded", "true");
+      }
+      if (newsPager) newsPager.hidden = false;
+      if (newsPrev) newsPrev.disabled = newsPage <= 1;
+      if (newsNext) newsNext.disabled = newsPage >= totalPages;
+      if (newsPageStatus) {
+        newsPageStatus.textContent = "第 " + newsPage + " / " + totalPages + " 页 · 共 " + total + " 条";
+      }
+      renderPageButtons(totalPages);
+    }
+
+    if (newsList) {
+      newsList.classList.remove("news-list-switching");
+      void newsList.offsetWidth;
+      newsList.classList.add("news-list-switching");
+    }
+
+    if (shouldScroll) scrollNewsIntoView();
   }
+
+  applyNewsView(false);
 
   if (newsMore) {
     newsMore.addEventListener("click", function () {
-      newsExpanded = !newsExpanded;
-      applyNewsFold(newsCat);
+      newsMode = "paged";
+      newsPage = 1;
+      applyNewsView(true);
+    });
+  }
+
+  if (newsCollapse) {
+    newsCollapse.addEventListener("click", function () {
+      newsMode = "preview";
+      newsPage = 1;
+      applyNewsView(true);
+    });
+  }
+
+  if (newsPrev) {
+    newsPrev.addEventListener("click", function () {
+      if (newsPage <= 1) return;
+      newsPage -= 1;
+      applyNewsView(true);
+    });
+  }
+
+  if (newsNext) {
+    newsNext.addEventListener("click", function () {
+      var totalPages = Math.max(1, Math.ceil(industryCards().length / NEWS_PAGE_SIZE));
+      if (newsPage >= totalPages) return;
+      newsPage += 1;
+      applyNewsView(true);
     });
   }
 
