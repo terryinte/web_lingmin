@@ -2,6 +2,60 @@
   "guide": "如何每周加一条（先改本文件，再同步首页，两处要一致）：\n1. 在 items 最前面插入一条，日期新的在前。\n2. category 只能是 company（公司动态）或 industry（行业动态）。当前首页只展示 industry 条目；company 条目可保留在数据中，页面暂不展示，便于日后恢复。\n3. 行业动态必须是你亲自打开核对过的公开原文。填写 title、source、date（YYYY-MM-DD，用公开发布日期）、url。summary 用一两句自己的话说明主题，不要粘贴全文，不要填写图片地址。\n4. 公司动态只写已经对外确认发布的消息。没有新消息就不要新增 company 条目。未确认发布的材料不要写入。\n5. 把同一条写成 index.html 里 #newsList 的 article：class 含 news-card，data-cat 与 category 相同，标题和「阅读原文」都指向 url，并加上 target=\"_blank\" rel=\"noopener noreferrer\"。默认只露出最新 3 条，第 4 条起加上 news-folded。页面上的文字是静态的，搜索引擎和不运行脚本的浏览器也能看到全部行业动态。js/main.js 负责默认展示最新 3 条，以及「查看更多」后每页 6 条的分页浏览。\n6. 打不开原文、对不上标题或日期的，不要收录。不要编造新闻。",
   "items": [
     {
+      "id": "humanoid-robot-shipment-global-share-2026-12-27",
+      "category": "industry",
+      "title": "2026年我国人形机器人出货量占全球九成以上",
+      "source": "新华网",
+      "date": "2026-12-27",
+      "url": "https://www.news.cn/tech/20261227/eb2e5874f2d34706bc9238460c4b6c29/c.html",
+      "summary": "中国电子信息产业发展研究院报告显示，2026年我国人形机器人产量再创新高，出货量占全球九成以上，预计全年产量将突破10万台。"
+    },
+    {
+      "id": "miit-national-industry-informatization-work-conference-2026-12-26",
+      "category": "industry",
+      "title": "全国工业和信息化工作会议在京召开",
+      "source": "工业和信息化部",
+      "date": "2026-12-26",
+      "url": "https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html",
+      "summary": "会议部署2027年重点工作，提出推进“人工智能+制造”行动，实施新一代智能制造工程，加强智能工厂梯度培育，并培育发展智能体互联网。"
+    },
+    {
+      "id": "humanoid-robot-standardization-subcommittee-2026-12-25",
+      "category": "industry",
+      "title": "人形机器人有了全国标准化技术组织",
+      "source": "新华网",
+      "date": "2026-12-25",
+      "url": "https://www.news.cn/tech/20261225/0442404cc07d468595354d54b076ea11/c.html",
+      "summary": "全国机器人标准化技术委员会人形机器人分技术委员会成立，将加快重点标准供给，以标准引领技术创新、规范产品研制、支撑规模化应用。"
+    },
+    {
+      "id": "shanghai-ai-innovation-entrepreneurship-measures-2026-12-23",
+      "category": "industry",
+      "title": "上海市经济和信息化委员会关于印发《上海市关于加快人工智能驱动创新创业生态建设的若干措施》的通知",
+      "source": "上海市经济和信息化委员会",
+      "date": "2026-12-23",
+      "url": "https://www.sheitc.sh.gov.cn/cyfz/20261223/f35d9aaa7f674dc784cce4730cb74d3a.html",
+      "summary": "上海印发措施，培育以人工智能驱动经营活动的初创微型企业，支持OPC社区建设，并给予包含智能体调用的词元补贴和研发支出补贴。"
+    },
+    {
+      "id": "beijing-humanoid-pilot-robot-builds-robot-2026-12-23",
+      "category": "industry",
+      "title": "北京人形中试平台实现“机器人造机器人”",
+      "source": "新华网",
+      "date": "2026-12-23",
+      "url": "https://www.xinhuanet.com/liangzi/20261223/330c56696f2f4751aa92224d02891f7d/c.html",
+      "summary": "北京人形机器人创新中心中试验证平台由机械臂自主完成7项核心精密装配作业，探索人形机器人从样机试制走向柔性小批量生产的路径。"
+    },
+    {
+      "id": "china-industrial-agent-application-conference-2026-12-22",
+      "category": "industry",
+      "title": "2026年中国工业智能体应用创新大会在京举行",
+      "source": "科技日报",
+      "date": "2026-12-22",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/22/content_634356.html",
+      "summary": "首届中国工业智能体应用创新大会在北京举行，与会专家认为工业智能体以工业软件为基础，推动工程应用从“功能驱动”向“意图驱动”转变。"
+    },
+    {
       "id": "shanghai-sme-xiaokuaiqingzhun-2026-12-18",
       "category": "industry",
       "title": "2026年度上海市中小企业“小快轻准”数智化 产品公示名单",
